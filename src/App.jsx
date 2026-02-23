@@ -1,45 +1,68 @@
-import { useState } from 'react';
-import logo from './logo.svg';
-import './App.css';
+/*
+Los componentes son solo funciones que usted define 
+para devolver JSX. Cuando React ve un componente en JSX, 
+llama a la función con el mismo nombre. 
+Lo que sea que la función devuelva reemplaza el 
+componente del JSX que lo llamó.
+*/ 
 
-const App = () => {
-  const [count, setCount] = useState(0);
+//Importa un elemento desde 'react'
+import React from 'react';
 
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>Hello Vite + React!</p>
-        <p>
-          <button onClick={() => setCount(count => count + 1)}>
-            count is: {count}
-          </button>
-        </p>
-        <p>
-          Edit <code>App.jsx</code> and save to test hot module replacement (HMR).
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-          {' | '}
-          <a
-            className="App-link"
-            href="https://vitejs.dev/guide/features.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Vite Docs
-          </a>
-        </p>
-      </header>
-    </div>
-  );
+const schedule = {
+  //Nos crea un titulo, en nuestro documento
+  title: "CS Courses for 2018-2019",
+  //Objetos JSON que seran envíados a los componentes 
+  courses: {
+    F101: {
+      id: "F101",
+      meets: "MWF 11:00-11:50",
+      title: "Computer Science: Concepts, Philosophy, and Connections"
+    },
+    F110: {
+      id: "F110",
+      meets: "MWF 10:00-10:50",
+      title: "Intro Programming for non-majors"
+    }
+  }
+  
 };
+
+
+//Declaracion de los componentes
+//constante con el nombre del componente, = La informacion creada
+const Banner = ({ title }) => (
+  //Estructura enviada en HTML
+  <h1>{title}</h1>
+);
+
+const Course = ({ course }) => (
+  <div className="card">
+    <div className="card-body">
+      <div className="card-title">{ getCourseTerm(course) } CS { getCourseNumber(course) }</div>
+      <div className="card-text">{ course.title }</div>
+    </div>
+  </div>
+);
+
+//Segundo componente
+const CourseList = ({ courses }) => (
+  //Estructura HTML
+  <ul>
+    {/* FUNCION que rellena la lista presentada */}
+    {Object.values(courses).map(course => (
+      <li key={course.id}>
+        {course.id}: {course.title} — {course.meets}
+      </li>
+    ))}
+  </ul>
+);
+
+const App = () => (
+  <div>
+    <Banner title={schedule.title} />
+    <CourseList courses={schedule.courses} />
+  </div>
+);
 
 export default App;
